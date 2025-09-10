@@ -1,0 +1,235 @@
+{
+	"name": "netlogo-mcp",
+	"displayName": "NetLogo MCP",
+	"description": "NetLogo MCP Extension for Cursor IDE",
+	"publisher": "netlogomcp",
+	"version": "0.1.0",
+	"icon": "images/netlogo_logo.png",
+	"engines": {
+		"vscode": "^1.75.0"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/your-username/netlogo-mcp"
+	},
+	"keywords": [
+		"netlogo",
+		"agent-based modeling",
+		"simulation",
+		"mcp",
+		"ai"
+	],
+	"categories": [
+		"Programming Languages",
+		"Data Science",
+		"Machine Learning",
+		"Other"
+	],
+	"activationEvents": [
+		"onLanguage:netlogo",
+		"onCommand:netlogo-mcp.runCommand",
+		"onCommand:netlogo-mcp.runModel",
+		"onCommand:netlogo-mcp.loadModel", 
+		"onCommand:netlogo-mcp.setupModel",
+		"onCommand:netlogo-mcp.testMcpServer",
+		"onStartupFinished"
+	],
+	"main": "./dist/extension.js",
+	"contributes": {
+		"commands": [
+			{
+				"command": "netlogo-mcp.runCommand",
+				"title": "NetLogo: Run Command",
+				"icon": "$(play)"
+			},
+			{
+				"command": "netlogo-mcp.runModel",
+				"title": "NetLogo: Run Model",
+				"icon": "$(run-all)"
+			},
+			{
+				"command": "netlogo-mcp.loadModel",
+				"title": "NetLogo: Load Model"
+			},
+			{
+				"command": "netlogo-mcp.setupModel",
+				"title": "NetLogo: Setup Model"
+			},
+			{
+				"command": "netlogo-mcp.showOutput",
+				"title": "NetLogo: Show Output"
+			},
+			{
+				"command": "netlogo-mcp.testMcpServer",
+				"title": "NetLogo: Test MCP Server Connection"
+			}
+		],
+		"menus": {
+			"editor/title": [
+				{
+					"when": "resourceExtname == .nlogo || editorLangId == netlogo",
+					"command": "netlogo-mcp.runCommand",
+					"group": "navigation"
+				},
+				{
+					"when": "resourceExtname == .nlogo || editorLangId == netlogo",
+					"command": "netlogo-mcp.runModel",
+					"group": "navigation"
+				}
+			],
+			"editor/context": [
+				{
+					"when": "resourceExtname == .nlogo || editorLangId == netlogo",
+					"command": "netlogo-mcp.runCommand",
+					"group": "1_netlogo"
+				},
+				{
+					"when": "resourceExtname == .nlogo || editorLangId == netlogo",
+					"command": "netlogo-mcp.loadModel",
+					"group": "1_netlogo"
+				}
+			]
+		},
+		"keybindings": [
+			{
+				"command": "netlogo-mcp.runCommand",
+				"key": "ctrl+shift+enter",
+				"mac": "cmd+shift+enter",
+				"when": "editorTextFocus && (editorLangId == netlogo || resourceExtname == .nlogo)"
+			},
+			{
+				"command": "netlogo-mcp.runModel",
+				"key": "ctrl+shift+r",
+				"mac": "cmd+shift+r",
+				"when": "editorTextFocus && (editorLangId == netlogo || resourceExtname == .nlogo)"
+			}
+		],
+		"configuration": {
+			"title": "NetLogo MCP",
+			"properties": {
+				"netlogo-mcp.netlogoHome": {
+					"type": "string",
+					"default": "",
+					"description": "Path to NetLogo installation directory"
+				},
+				"netlogo-mcp.mcpServerHost": {
+					"type": "string",
+					"default": "localhost",
+					"description": "Host for MCP server"
+				},
+				"netlogo-mcp.mcpServerPort": {
+					"type": "number",
+					"default": 4001,
+					"description": "Port for the MCP server"
+				},
+				"netlogo-mcp.autoStartServer": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically start MCP server when extension activates"
+				},
+				"netlogo-mcp.debugMode": {
+					"type": "boolean",
+					"default": false,
+					"description": "Enable detailed debug logging for troubleshooting"
+				},
+				"netlogo-mcp.forcePort": {
+					"type": "boolean",
+					"default": false,
+					"description": "Force the MCP server to use the specified port even if it's already in use"
+				},
+				"netlogo-mcp.jvmMemory": {
+					"type": "string",
+					"default": "1024m",
+					"description": "JVM memory allocation for NetLogo (e.g., '1024m', '2g')"
+				},
+				"netlogo-mcp.defaultTimeout": {
+					"type": "number",
+					"default": 300,
+					"description": "Default timeout in seconds for NetLogo operations"
+				},
+				"netlogo-mcp.alwaysShowStatusBar": {
+					"type": "boolean",
+					"default": true,
+					"description": "Always show the NetLogo status bar item"
+				},
+				"netlogo-mcp.autoStartServer": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically start MCP server when extension activates"
+				},
+				"netlogo-mcp.autoConfigureMcp": {
+					"type": "boolean",
+					"default": true,
+					"description": "Automatically configure Cursor MCP integration"
+				},
+				"netlogo-mcp.enableGui": {
+					"type": "boolean",
+					"default": true,
+					"description": "Enable NetLogo GUI (graphical interface). If disabled, NetLogo runs in headless mode."
+				}
+			}
+		},
+		"languages": [
+			{
+				"id": "netlogo",
+				"extensions": [
+					".nlogo",
+					".nls"
+				],
+				"aliases": [
+					"NetLogo",
+					"netlogo"
+				],
+				"configuration": "./src/language-configuration.json"
+			}
+		],
+		"grammars": [
+			{
+				"language": "netlogo",
+				"scopeName": "source.netlogo",
+				"path": "./src/syntaxes/netlogo.tmLanguage.json"
+			}
+		]
+	},
+	"scripts": {
+		"start-mcp-server": "node ./src/start-server.js --port 4001 --force-port",
+		"postinstall": "node ./src/check-python.js",
+		"webpack": "webpack --config config/webpack.config.js",
+		"watch": "webpack --watch",
+		"package": "node package-extension.js",
+		"compile": "npm run webpack",
+		"test": "npm run test:platform && npm run test:extension && npm run test:mcp-server",
+		"clear-port": "node ./src/clear-port.js",
+		"start-server": "npm run clear-port && npm run start-mcp-server",
+		"build": "npm run webpack",
+		"vscode:prepublish": "npm run webpack"
+	},
+	"dependencies": {
+		"adm-zip": "^0.5.16",
+		"axios": "^1.8.4"
+	},
+	"devDependencies": {
+		"@babel/core": "^7.22.0",
+		"@babel/preset-env": "^7.22.0",
+		"@types/glob": "^7.2.0",
+		"@types/mocha": "^9.1.1",
+		"@types/node": "16.x",
+		"@types/vscode": "^1.75.0",
+		"@typescript-eslint/eslint-plugin": "^5.31.0",
+		"@typescript-eslint/parser": "^5.31.0",
+		"@vscode/test-electron": "^2.1.5",
+		"babel-loader": "^9.1.0",
+		"eslint": "^8.20.0",
+		"glob": "^8.0.3",
+		"mocha": "^10.0.0",
+		"typescript": "^4.7.4",
+		"webpack": "^5.98.0",
+		"webpack-cli": "^6.0.1"
+	},
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": "limited",
+			"description": "MCP services require a trusted workspace."
+		}
+	}
+}

@@ -1,0 +1,130 @@
+{
+    "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+    "name": "NetLogo",
+    "patterns": [
+        {
+            "include": "#comments"
+        },
+        {
+            "include": "#strings"
+        },
+        {
+            "include": "#numbers"
+        },
+        {
+            "include": "#keywords"
+        },
+        {
+            "include": "#primitives"
+        },
+        {
+            "include": "#breeds"
+        },
+        {
+            "include": "#variables"
+        },
+        {
+            "include": "#operators"
+        }
+    ],
+    "repository": {
+        "comments": {
+            "patterns": [
+                {
+                    "name": "comment.line.semicolon.netlogo",
+                    "begin": ";",
+                    "end": "$",
+                    "captures": {
+                        "0": {
+                            "name": "punctuation.definition.comment.netlogo"
+                        }
+                    }
+                }
+            ]
+        },
+        "strings": {
+            "patterns": [
+                {
+                    "name": "string.quoted.double.netlogo",
+                    "begin": "\"",
+                    "end": "\"",
+                    "patterns": [
+                        {
+                            "name": "constant.character.escape.netlogo",
+                            "match": "\\\\."
+                        }
+                    ]
+                }
+            ]
+        },
+        "numbers": {
+            "patterns": [
+                {
+                    "name": "constant.numeric.netlogo",
+                    "match": "\\b\\d+(\\.\\d+)?([eE][+-]?\\d+)?\\b"
+                }
+            ]
+        },
+        "keywords": {
+            "patterns": [
+                {
+                    "name": "keyword.control.netlogo",
+                    "match": "\\b(to|to-report|end|if|ifelse|ask|foreach|repeat|while|loop|stop|report)\\b"
+                },
+                {
+                    "name": "keyword.other.netlogo",
+                    "match": "\\b(globals|breed|patches-own|turtles-own|own|extensions|includes)\\b"
+                },
+                {
+                    "name": "storage.type.netlogo",
+                    "match": "\\b(let|set)\\b"
+                }
+            ]
+        },
+        "primitives": {
+            "patterns": [
+                {
+                    "name": "support.function.builtin.netlogo",
+                    "match": "\\b(setup|go|clear-all|reset-ticks|tick|ticks|random|random-float|one-of|n-of|max-one-of|min-one-of|with|count|sum|mean|median|mode|standard-deviation|variance|sort|sort-by|reverse|shuffle|first|last|but-first|but-last|length|empty\\?|member\\?|position|remove|remove-item|replace-item|sentence|word|read-from-string|precision|round|ceiling|floor|abs|acos|asin|atan|cos|sin|tan|exp|ln|log|sqrt|^|mod|remainder|int|max|min|distance|towards|heading|dx|dy|patch-here|patch-at|patch-ahead|patch-left-and-ahead|patch-right-and-ahead|neighbors|neighbors4|in-radius|in-cone|at-points|myself|self|who|breed|color|heading|xcor|ycor|size|shape|label|label-color|hidden\\?|pen-size|pen-mode|plabel|plabel-color|pcolor|pxcor|pycor|turtles|patches|links|turtles-here|turtles-at|turtles-on|other|other-turtles-here|turtle|patch|link|nobody|true|false|e|pi|black|gray|white|red|orange|brown|yellow|green|lime|turquoise|cyan|sky|blue|violet|magenta|pink)\\b"
+                }
+            ]
+        },
+        "breeds": {
+            "patterns": [
+                {
+                    "name": "entity.name.type.netlogo",
+                    "match": "\\b[a-zA-Z][a-zA-Z0-9_-]*s\\b",
+                    "comment": "Breed names typically end with 's'"
+                }
+            ]
+        },
+        "variables": {
+            "patterns": [
+                {
+                    "name": "variable.other.netlogo",
+                    "match": "\\b[a-zA-Z][a-zA-Z0-9_-]*\\b"
+                }
+            ]
+        },
+        "operators": {
+            "patterns": [
+                {
+                    "name": "keyword.operator.comparison.netlogo",
+                    "match": "(=|!=|<|>|<=|>=)"
+                },
+                {
+                    "name": "keyword.operator.logical.netlogo",
+                    "match": "\\b(and|or|not)\\b"
+                },
+                {
+                    "name": "keyword.operator.arithmetic.netlogo",
+                    "match": "(\\+|\\-|\\*|\\/|\\^)"
+                }
+            ]
+        }
+    },
+    "scopeName": "source.netlogo"
+}
+
+
+

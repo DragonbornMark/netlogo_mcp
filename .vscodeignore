@@ -1,0 +1,47 @@
+# Ignore development files
+.vscode/**
+.vscode-test/**
+src/**/*.ts
+**/*.map
+.gitignore
+.gitmodules
+tsconfig.json
+vsc-extension-quickstart.md
+**/jsconfig.json
+**/.eslintrc.json
+**/*.tsbuildinfo
+
+# Ignore build tools
+config/**
+webpack.config.js
+
+# Ignore node_modules except necessary runtime deps
+node_modules/**
+
+# Ignore Python setup files (will be downloaded on first run)
+.venv/**
+.setup-*
+.python-path*
+.uv-path
+
+# Ignore logs
+logs/**
+*.log
+
+# Ignore test files
+**/test/**
+**/*.test.js
+**/*.spec.js
+
+# Ignore development examples (keep production examples)
+# examples/**
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documentation that's not needed in package
+INSTALL.md
+
+
+
